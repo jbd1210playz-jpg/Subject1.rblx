@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' blob: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; img-src 'self' data: blob: https://assetdelivery.roblox.com https://tr.rbxcdn.com; media-src 'self' data: blob: https://assetdelivery.roblox.com; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://assetdelivery.roblox.com https://api.openai.com https://api.anthropic.com http://localhost:11434 http://127.0.0.1:11434; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Rodix Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+
+  <script src="./src/core/themePreload.js"></script>
+
+
+
+
+
+
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/contextmenu-4wKM7aUy.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/dialogs-CkIyya1r.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/avatar-D0S7uIF5.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/uieditor-Dmi7eHcU.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/toolbox-QM-thljM.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/assetmanager-DW1mJnfL.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/materialmanager-D7BoFrYF.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/terrain-D4_MwjX6.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/animation-DB7oi0Cg.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/plugins-Daik1mds.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/physics-D-oFnb_x.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/scriptanalysis-CH5FHdrH.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/debugger-aX2ZXXhG.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/persistence-B1YFgE0B.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/localization-BvPm3WwE.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/testtab-eZpb_RkW.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/devconsole-BlvXmdJr.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/collab-y4IUD7Z_.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/monetization-DsJ1SIOz.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/coregui-DVHC6Zm9.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/assistant-DgVe3kop.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/help-B4eOGInG.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/creatordashboard-BfhjtDl4.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/validation-BywxUDqa.css" />
+
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/thumbnail-fallback-DigCO0qf.css" />
+
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/pro-theme-6XPlDZOc.css" />
+  <link rel="stylesheet" media="not all" data-deferred-style="true" href="./assets/pro-panels-C6BLvzig.css" />
+
+  <script type="module" crossorigin src="./assets/index-BO1ttFsW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DtV3sCUN.css">
+</head>
+<body class="rsw-booting">
+
+  <div id="rsw-boot" role="status" aria-live="polite" aria-label="Loading Rodix Studio">
+    <div class="rsw-boot__aurora" aria-hidden="true"></div>
+    <div class="rsw-boot__grid" aria-hidden="true"></div>
+    <div class="rsw-boot__vignette" aria-hidden="true"></div>
+
+    <div class="rsw-boot__panel">
+
+      <div class="rsw-boot__stage-3d" aria-hidden="true">
+        <div class="rsw-boot__orbit"></div>
+        <div class="rsw-boot__cube">
+          <span class="rsw-boot__face rsw-boot__face--front"></span>
+          <span class="rsw-boot__face rsw-boot__face--back"></span>
+          <span class="rsw-boot__face rsw-boot__face--right"></span>
+          <span class="rsw-boot__face rsw-boot__face--left"></span>
+          <span class="rsw-boot__face rsw-boot__face--top"></span>
+          <span class="rsw-boot__face rsw-boot__face--bottom"></span>
+        </div>
+        <div class="rsw-boot__shadow"></div>
+      </div>
+
+      <p class="rsw-boot__wordmark">Rodix Studio</p>
+      <p id="rsw-boot-title" class="rsw-boot__tagline">Preparing the engine</p>
+
+      <div class="rsw-boot__rail">
+        <div class="rsw-boot__rail-fill"></div>
+      </div>
+
+      <div class="rsw-boot__readout">
+        <span id="rsw-boot-step" class="rsw-boot__step">Starting core services</span>
+        <span id="rsw-boot-percent" class="rsw-boot__percent">0%</span>
+      </div>
+
+      <button id="rsw-boot-retry" class="rsw-boot__retry" type="button" hidden>Reload the page</button>
+    </div>
+  </div>
+
+  <div id="app" aria-label="Rodix Studio"></div>
+
+</body>
+</html>
