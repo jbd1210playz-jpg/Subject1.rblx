@@ -38,7 +38,8 @@ const RODIX = { url: 'https://mregwdmqtxajwzklmfea.supabase.co', key: 'sb_publis
 
   window.save = () => {
     if (me) document.querySelector('#balance').textContent = balance; else demo.save();
-    document.querySelector('.right button').textContent = '◉ ' + (me ? me.username : 'Log in');
+    window.rodixName = me ? me.username : 'Player';
+    document.querySelector('#who').textContent = me ? me.username : 'Log in';
   };
   window.buy = async i => { if (await act('buy', { asset: i + 1 }, 'Outfit purchased')) { await act('wear', { asset: i + 1 }); render() } };
   window.equip = async i => { if (await act('wear', { asset: i + 1 }, 'Equipped')) render() };
@@ -61,21 +62,22 @@ const RODIX = { url: 'https://mregwdmqtxajwzklmfea.supabase.co', key: 'sb_publis
     const m = document.querySelector('#main');
     if (page === 'Profile' && !me) {
       m.innerHTML = `<h1>Log in or sign up</h1><form class="panel" style="max-width:420px" onsubmit="event.preventDefault();rodixAuth('login')">
-        <label for="u">Username</label><input id="u" class="field" maxlength="20" autocomplete="username" autocapitalize="none" style="margin:6px 0 14px">
-        <label for="p">Password</label><input id="p" class="field" type="password" autocomplete="current-password" style="margin:6px 0 14px">
+        <label for="u">Username</label><input id="u" class="field" maxlength="20" autocomplete="username" autocapitalize="none">
+        <label for="p">Password</label><input id="p" class="field" type="password" autocomplete="current-password">
         <button class="selected">Log in</button> <button type="button" onclick="rodixAuth('signup')">Sign up</button>
         <p class="muted small">Don't use your real name, or a password from Roblox or any other site. Rodix is not connected to Roblox. There is no password reset yet, so save your password.</p></form>`;
     } else if (page === 'Profile') {
-      m.innerHTML = `<h1>${esc(me.username)}</h1><div class="panel"><label for="bio">About me</label>
-        <textarea id="bio" class="field" maxlength="500" rows="3" style="margin:6px 0 10px;width:100%;background:#191b1e;color:white;border:1px solid #555;border-radius:8px;padding:12px;font:inherit">${esc(me.description)}</textarea>
-        <button onclick="rodixBio()">Save</button> <button onclick="go('Avatar')">Customize avatar</button> <button onclick="go('Currency')">⬡ ${balance}</button> <button onclick="rodixLogout()">Log out</button></div>
+      m.innerHTML = `<div class="panel row"><div class="head">${person(worn(), 1)}</div><div><h1 style="margin:0 0 8px">${esc(me.username)}</h1>
+        <button onclick="go('Avatar')">Change avatar</button> <button onclick="go('Coins')"><span class="coin"></span>${balance}</button> <button onclick="rodixLogout()">Log out</button></div></div>
+        <h2>About</h2><textarea id="bio" class="field" aria-label="About me" maxlength="500" rows="3">${esc(me.description)}</textarea><button onclick="rodixBio()">Save</button>
+        <h2>Currently wearing</h2>${owned.has(avatar) ? `<div style="width:160px">${itemCards([avatar])}</div>` : '<p class="muted">No outfit yet.</p>'}
         <h2>Favorites</h2>${liked.size ? cards([...liked]) : '<p class="muted">No favorites yet.</p>'}
         <h2>Change password</h2><form class="panel" style="max-width:420px" onsubmit="event.preventDefault();rodixPass()">
-        <label for="old">Old password</label><input id="old" class="field" type="password" autocomplete="current-password" style="margin:6px 0 14px">
-        <label for="new">New password</label><input id="new" class="field" type="password" autocomplete="new-password" style="margin:6px 0 14px"><button>Change</button></form>`;
-    } else if (page === 'Currency' && me) {
-      m.innerHTML = `<h1>Rodix coins</h1><div class="panel"><h2>⬡ ${balance}</h2><p class="muted">Login streak: ${me.streak} day${me.streak === 1 ? '' : 's'}</p>
-        <button ${me.can_claim ? '' : 'disabled style="opacity:.5"'} onclick="rodixDaily()">${me.can_claim ? 'Claim daily coins' : 'Claimed. Come back tomorrow'}</button></div>`;
+        <label for="old">Old password</label><input id="old" class="field" type="password" autocomplete="current-password">
+        <label for="new">New password</label><input id="new" class="field" type="password" autocomplete="new-password"><button>Change</button></form>`;
+    } else if (page === 'Coins' && me) {
+      m.innerHTML = `<h1>Coins</h1><div class="panel"><h2 style="margin-top:0"><span class="coin"></span>${balance}</h2><p class="muted">Login streak: ${me.streak} day${me.streak === 1 ? '' : 's'}</p>
+        <button ${me.can_claim ? 'class="primary"' : 'disabled'} onclick="rodixDaily()">${me.can_claim ? 'Claim daily coins' : 'Claimed. Come back tomorrow'}</button></div>`;
     } else demo.render();
   };
   (async () => {
